@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @keyframes color-cycle {
   0%, 100% {
     filter: hue-rotate(0deg);
