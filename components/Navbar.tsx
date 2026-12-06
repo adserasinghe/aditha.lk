@@ -39,7 +39,7 @@ export default function Navbar({ activeTab, onTabChange }: NavbarProps) {
         >
           <div className="relative w-11 h-11 rounded-xl bg-black border border-white/20 p-1 flex items-center justify-center overflow-hidden shadow-md transition-transform group-hover:scale-105" style={{ backgroundColor: '#000000' }}>
             <Image
-              src="/assets/aistudio/my_logo_bw_1_sq_303a5954.png"
+              src="/assets/aistudio/my logo bw 1 sq.svg"
               alt="Aditha Logo"
               width={34}
               height={34}
