@@ -31,10 +31,10 @@ export default function Navbar({ activeTab, onTabChange }: NavbarProps) {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-xl bg-white/70 dark:bg-black/70 border-b border-slate-200/80 dark:border-white/10">
       <div className="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
-        {/* Brand Logo & Name */}
+        {/* Brand Logo */}
         <button
           onClick={() => handleTabClick('home')}
-          className="flex items-center gap-3 group cursor-pointer focus:outline-none"
+          className="flex items-center group cursor-pointer focus:outline-none"
           aria-label="Aditha Serasinghe Home"
         >
           <Image
@@ -46,11 +46,6 @@ export default function Navbar({ activeTab, onTabChange }: NavbarProps) {
             priority
             referrerPolicy="no-referrer"
           />
-          <div className="flex flex-col text-left">
-            <span className="font-bold text-base tracking-tight text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-              ADITHA
-            </span>
-          </div>
         </button>
 
         {/* Desktop Navigation Links */}
