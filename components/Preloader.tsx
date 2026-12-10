@@ -53,7 +53,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
           className="relative flex flex-col items-center"
         >
           <Image
-            src="https://6rhooijwwmhiclbs.public.blob.vercel-storage.com/my%20logo%20bw%201%20sq.png"
+            src="https://6rhooijwwmhiclbs.public.blob.vercel-storage.com/aditha%20dinuja%20serasinghe%20new%20logo%20V2-bw.svg"
             alt="Aditha Logo"
             width={80}
             height={80}

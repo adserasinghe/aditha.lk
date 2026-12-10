@@ -31,23 +31,21 @@ export default function Navbar({ activeTab, onTabChange }: NavbarProps) {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-xl bg-white/70 dark:bg-black/70 border-b border-slate-200/80 dark:border-white/10">
       <div className="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
-        {/* Brand Logo & Name (Logo background square color is black per user requirement) */}
+        {/* Brand Logo & Name */}
         <button
           onClick={() => handleTabClick('home')}
-          className="flex items-center gap-3.5 group cursor-pointer focus:outline-none"
+          className="flex items-center gap-3 group cursor-pointer focus:outline-none"
           aria-label="Aditha Serasinghe Home"
         >
-          <div className="relative w-11 h-11 rounded-xl bg-black border border-white/20 p-1 flex items-center justify-center overflow-hidden shadow-md transition-transform group-hover:scale-105" style={{ backgroundColor: '#000000' }}>
-            <Image
-              src="/assets/aistudio/my logo bw 1 sq.svg"
-              alt="Aditha Logo"
-              width={34}
-              height={34}
-              className="object-contain"
-              priority
-              referrerPolicy="no-referrer"
-            />
-          </div>
+          <Image
+            src="https://6rhooijwwmhiclbs.public.blob.vercel-storage.com/aditha%20dinuja%20serasinghe%20new%20logo%20V2-bw.svg"
+            alt="Aditha Logo"
+            width={38}
+            height={38}
+            className="object-contain invert dark:invert-0 transition-transform group-hover:scale-105"
+            priority
+            referrerPolicy="no-referrer"
+          />
           <div className="flex flex-col text-left">
             <span className="font-bold text-base tracking-tight text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
               ADITHA
