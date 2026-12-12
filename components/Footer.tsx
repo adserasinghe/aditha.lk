@@ -73,9 +73,14 @@ export default function Footer({ onTabChange }: FooterProps) {
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => handleLinkClick('blog')} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-center md:text-left">
+                  <a
+                    href="https://blog.aditha.lk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-center md:text-left"
+                  >
                     Blog
-                  </button>
+                  </a>
                 </li>
                 <li>
                   <button onClick={() => handleLinkClick('contact')} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-center md:text-left">

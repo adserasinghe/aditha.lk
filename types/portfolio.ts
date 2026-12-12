@@ -1,4 +1,4 @@
-export type NavTab = 'home' | 'about' | 'portfolio' | 'blog' | 'contact';
+export type NavTab = 'home' | 'about' | 'portfolio' | 'contact';
 
 export type ProjectCategory = 'All' | 'Web Dev' | 'Mobile' | 'UI/UX' | 'Branding';
 

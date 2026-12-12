@@ -12,11 +12,15 @@ interface NavbarProps {
   onTabChange: (tab: NavTab) => void;
 }
 
-const NAV_ITEMS: { id: NavTab; label: string }[] = [
+type NavItem =
+  | { id: NavTab; label: string }
+  | { label: string; href: string };
+
+const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'portfolio', label: 'Portfolio' },
-  { id: 'blog', label: 'Blog' },
+  { label: 'Blog', href: 'https://blog.aditha.lk' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -51,11 +55,26 @@ export default function Navbar({ activeTab, onTabChange }: NavbarProps) {
         {/* Desktop Navigation Links */}
         <nav className="hidden md:flex items-center gap-1.5 p-1.5 rounded-full bg-slate-100/90 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 shadow-sm">
           {NAV_ITEMS.map((item) => {
-            const isActive = activeTab === item.id;
+            if ('href' in item) {
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 cursor-pointer focus:outline-none text-slate-600 hover:text-slate-900 dark:text-gray-300 dark:hover:text-white"
+                >
+                  <span>{item.label}</span>
+                </a>
+              );
+            }
+
+            const tabId = item.id;
+            const isActive = activeTab === tabId;
             return (
               <button
-                key={item.id}
-                onClick={() => handleTabClick(item.id)}
+                key={tabId}
+                onClick={() => handleTabClick(tabId)}
                 className={`relative px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 cursor-pointer focus:outline-none ${
                   isActive
                     ? 'text-white'
@@ -99,11 +118,27 @@ export default function Navbar({ activeTab, onTabChange }: NavbarProps) {
             className="md:hidden border-t border-slate-200 dark:border-white/10 bg-white/95 dark:bg-black/95 backdrop-blur-xl px-6 py-6 space-y-2 shadow-2xl"
           >
             {NAV_ITEMS.map((item) => {
-              const isActive = activeTab === item.id;
+              if ('href' in item) {
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-all cursor-pointer text-slate-700 dark:text-gray-300 hover:bg-slate-100 dark:hover:bg-white/5"
+                  >
+                    <span>{item.label}</span>
+                  </a>
+                );
+              }
+
+              const tabId = item.id;
+              const isActive = activeTab === tabId;
               return (
                 <button
-                  key={item.id}
-                  onClick={() => handleTabClick(item.id)}
+                  key={tabId}
+                  onClick={() => handleTabClick(tabId)}
                   className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
                     isActive
                       ? 'bg-blue-600 text-white shadow-md'

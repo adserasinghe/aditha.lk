@@ -9,7 +9,6 @@ import Footer from '../components/Footer';
 import HeroSection from '../components/sections/HeroSection';
 import AboutSection from '../components/sections/AboutSection';
 import PortfolioSection from '../components/sections/PortfolioSection';
-import BlogSection from '../components/sections/BlogSection';
 import ContactSection from '../components/sections/ContactSection';
 import ProjectModal from '../components/ProjectModal';
 import ResumeModal from '../components/ResumeModal';
@@ -20,7 +19,7 @@ export default function PortfolioApp() {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
       const tabParam = params.get('tab') as NavTab | null;
-      if (tabParam && ['home', 'about', 'portfolio', 'blog', 'contact'].includes(tabParam)) {
+      if (tabParam && ['home', 'about', 'portfolio', 'contact'].includes(tabParam)) {
         return tabParam;
       }
     }
@@ -103,18 +102,6 @@ export default function PortfolioApp() {
               transition={{ duration: 0.35, ease: 'easeInOut' }}
             >
               <PortfolioSection onSelectProject={(proj) => setSelectedProject(proj)} />
-            </motion.div>
-          )}
-
-          {activeTab === 'blog' && (
-            <motion.div
-              key="tab-blog"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.35, ease: 'easeInOut' }}
-            >
-              <BlogSection />
             </motion.div>
           )}
 
