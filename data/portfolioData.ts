@@ -161,6 +161,16 @@ export const SKILL_GROUPS: SkillGroup[] = [
 
 export const PROJECTS: Project[] = [
   {
+    id: 'git-theme-deploy',
+    title: 'Git Theme Deploy (WordPress Plugin)',
+    category: 'Web Dev',
+    description: 'A WordPress plugin that automatically deploys and updates your theme via webhooks whenever you push to GitHub, GitLab, Bitbucket Cloud, or Gitea.',
+    longDescription: 'Git Theme Deploy is a WordPress automation plugin engineered with PHP that keeps WordPress themes continuously synchronized with Git repositories. When a push occurs on the configured branch, the plugin verifies incoming webhooks from GitHub, GitLab, Bitbucket Cloud, or Gitea, fetches the repository archive (supporting private repo tokens and subfolder themes), and updates the theme directory seamlessly.',
+    image: '/assets/aistudio/images_a4cd5796.png',
+    tags: ['WordPress', 'PHP', 'GitHub Webhooks', 'CI/CD', 'Automation'],
+    githubUrl: 'https://github.com/adserasinghe/se-github-theme-deploy'
+  },
+  {
     id: 'ecoshop',
     title: 'EcoShop E-commerce',
     category: 'Web Dev',
