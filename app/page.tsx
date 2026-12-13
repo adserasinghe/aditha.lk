@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import { NavTab, Project } from '../types/portfolio';
 import Preloader from '../components/Preloader';
 import Navbar from '../components/Navbar';
@@ -27,6 +27,16 @@ export default function PortfolioApp() {
   });
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  useEffect(() => {
+    const handleReduceMotion = (event: Event) => {
+      const customEvent = event as CustomEvent<boolean>;
+      setReduceMotion(Boolean(customEvent.detail));
+    };
+    window.addEventListener('a11y-reduce-motion', handleReduceMotion);
+    return () => window.removeEventListener('a11y-reduce-motion', handleReduceMotion);
+  }, []);
 
   useEffect(() => {
     // Safety fallback in case preloader is interrupted
@@ -42,7 +52,8 @@ export default function PortfolioApp() {
   };
 
   return (
-    <div className="relative min-h-screen bg-slate-50 dark:bg-black text-slate-800 dark:text-gray-100 flex flex-col justify-between overflow-x-hidden transition-colors duration-300">
+    <MotionConfig reducedMotion={reduceMotion ? 'always' : 'user'}>
+      <div className="relative min-h-screen bg-slate-50 dark:bg-black text-slate-800 dark:text-gray-100 flex flex-col justify-between overflow-x-hidden transition-colors duration-300">
       {/* Initial Animated Brand Preloader */}
       <AnimatePresence>
         {isLoading && (
@@ -133,6 +144,7 @@ export default function PortfolioApp() {
         isOpen={isResumeOpen}
         onClose={() => setIsResumeOpen(false)}
       />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

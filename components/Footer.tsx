@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Github, Linkedin, Twitter, Facebook, ArrowUp, MessageCircle, Eye, ShieldCheck } from 'lucide-react';
+import { Github, Linkedin, Twitter, Facebook, ArrowUp, PersonStanding, ShieldCheck } from 'lucide-react';
 import { NavTab } from '../types/portfolio';
 import { CONTACT_INFO } from '../data/portfolioData';
 
@@ -11,10 +11,13 @@ interface FooterProps {
 }
 
 export default function Footer({ onTabChange }: FooterProps) {
-  const [activeModal, setActiveModal] = useState<'privacy' | 'cookie' | 'a11y' | null>(null);
+  const [activeModal, setActiveModal] = useState<'privacy' | 'cookie' | null>(null);
+  const [isA11yOpen, setIsA11yOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [isHighContrast, setIsHighContrast] = useState(false);
   const [isLargeText, setIsLargeText] = useState(false);
+  const [isReduceMotion, setIsReduceMotion] = useState(false);
+  const a11yRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     document.documentElement.classList.toggle('high-contrast', isHighContrast);
@@ -23,6 +26,31 @@ export default function Footer({ onTabChange }: FooterProps) {
   useEffect(() => {
     document.documentElement.classList.toggle('large-text', isLargeText);
   }, [isLargeText]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('reduce-motion', isReduceMotion);
+    window.dispatchEvent(new CustomEvent('a11y-reduce-motion', { detail: isReduceMotion }));
+  }, [isReduceMotion]);
+
+  useEffect(() => {
+    if (!isA11yOpen) return;
+    const handleClickOutside = (event: MouseEvent) => {
+      if (a11yRef.current && !a11yRef.current.contains(event.target as Node)) {
+        setIsA11yOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsA11yOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isA11yOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -157,9 +185,21 @@ export default function Footer({ onTabChange }: FooterProps) {
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Bottom Bar */}
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs tracking-wider uppercase">
+        {/* Downside Giant Watermark Typography (Style from reference image) */}
+        <div
+          aria-hidden="true"
+          className="w-full overflow-hidden select-none pointer-events-none flex justify-center items-end leading-none mt-8 sm:mt-10"
+        >
+          <span className="font-black text-[18vw] sm:text-[20vw] md:text-[21vw] lg:text-[22vw] tracking-tighter text-blue-950/[0.06] dark:text-white/[0.035] leading-[0.8] select-none translate-y-[10%] sm:translate-y-[14%] transition-colors duration-300">
+            Aditha
+          </span>
+        </div>
+
+        {/* Lower Footer Bottom Bar */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 border-t border-slate-200 dark:border-white/10">
+          <div className="py-6 sm:py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs tracking-wider uppercase">
             {/* Copyright */}
             <p className="text-slate-500 dark:text-gray-500 text-center sm:text-left">
               © {new Date().getFullYear()} ADITHA DINUJA SERASINGHE. ALL RIGHTS RESERVED.
@@ -181,27 +221,132 @@ export default function Footer({ onTabChange }: FooterProps) {
             </p>
           </div>
         </div>
-
-        {/* Downside Giant Watermark Typography (Style from reference image) */}
-        <div
-          aria-hidden="true"
-          className="w-full overflow-hidden select-none pointer-events-none flex justify-center items-end leading-none mt-4 sm:mt-6"
-        >
-          <span className="font-black text-[18vw] sm:text-[20vw] md:text-[21vw] lg:text-[22vw] tracking-tighter text-blue-950/[0.06] dark:text-white/[0.035] leading-[0.8] select-none translate-y-[10%] sm:translate-y-[14%] transition-colors duration-300">
-            Aditha
-          </span>
-        </div>
       </footer>
 
-      {/* Floating Accessibility Button */}
-      <div className="fixed bottom-6 left-6 z-40">
+      {/* Floating Accessibility Button & Popover */}
+      <div ref={a11yRef} className="fixed bottom-6 left-6 z-40">
+        <AnimatePresence>
+          {isA11yOpen && (
+            <motion.div
+              id="a11y-popover"
+              role="dialog"
+              aria-label="Accessibility settings"
+              initial={{ opacity: 0, y: 8, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.96 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              className="absolute bottom-full left-0 mb-3 w-[285px] sm:w-[300px] rounded-2xl bg-[#f8faff] dark:bg-[#0e1424] border border-slate-200/90 dark:border-white/10 shadow-[0_16px_45px_rgba(15,23,42,0.14)] dark:shadow-[0_16px_45px_rgba(0,0,0,0.55)] p-5 text-left"
+            >
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 mb-4">
+                Accessibility
+              </p>
+
+              <div className="space-y-4">
+                {/* Larger text */}
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <div className="text-[14px] font-medium text-[#111842] dark:text-white leading-snug">
+                      Larger text
+                    </div>
+                    <div className="text-[12px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                      Scales the whole page up
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={isLargeText}
+                    aria-label="Larger text"
+                    onClick={() => setIsLargeText((prev) => !prev)}
+                    className={`relative inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                      isLargeText
+                        ? 'bg-blue-600'
+                        : 'bg-[#cbd2df] dark:bg-slate-700'
+                    }`}
+                  >
+                    <span
+                      className={`pointer-events-none inline-block h-[18px] w-[18px] transform rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                        isLargeText ? 'translate-x-[19px]' : 'translate-x-[3px]'
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                {/* High contrast */}
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <div className="text-[14px] font-medium text-[#111842] dark:text-white leading-snug">
+                      High contrast
+                    </div>
+                    <div className="text-[12px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                      Darker text, no gradients
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={isHighContrast}
+                    aria-label="High contrast"
+                    onClick={() => setIsHighContrast((prev) => !prev)}
+                    className={`relative inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                      isHighContrast
+                        ? 'bg-blue-600'
+                        : 'bg-[#cbd2df] dark:bg-slate-700'
+                    }`}
+                  >
+                    <span
+                      className={`pointer-events-none inline-block h-[18px] w-[18px] transform rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                        isHighContrast ? 'translate-x-[19px]' : 'translate-x-[3px]'
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                {/* Reduce motion */}
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <div className="text-[14px] font-medium text-[#111842] dark:text-white leading-snug">
+                      Reduce motion
+                    </div>
+                    <div className="text-[12px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                      Stops animation on the page
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={isReduceMotion}
+                    aria-label="Reduce motion"
+                    onClick={() => setIsReduceMotion((prev) => !prev)}
+                    className={`relative inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                      isReduceMotion
+                        ? 'bg-blue-600'
+                        : 'bg-[#cbd2df] dark:bg-slate-700'
+                    }`}
+                  >
+                    <span
+                      className={`pointer-events-none inline-block h-[18px] w-[18px] transform rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                        isReduceMotion ? 'translate-x-[19px]' : 'translate-x-[3px]'
+                      }`}
+                    />
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         <button
-          onClick={() => setActiveModal('a11y')}
-          className="flex items-center justify-center w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-500 text-white shadow-[0_4px_25px_rgba(59,130,246,0.4)] transition-all hover:-translate-y-1 active:scale-95 focus:outline-none"
-          title="Accessibility Statement (WCAG 2.1 AA)"
+          type="button"
+          onClick={() => setIsA11yOpen((prev) => !prev)}
+          aria-expanded={isA11yOpen}
+          aria-controls="a11y-popover"
           aria-label="Accessibility Settings"
+          title="Accessibility Settings"
+          className="inline-flex items-center gap-2 rounded-full bg-[#f8faff]/95 dark:bg-[#0e1424]/95 hover:bg-white dark:hover:bg-[#141c33] text-[#111842] dark:text-slate-100 border border-slate-200/90 dark:border-white/15 px-3.5 py-2.5 text-xs font-semibold shadow-[0_8px_28px_rgba(15,23,42,0.12)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all hover:-translate-y-0.5 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         >
-          <Eye size={20} />
+          <PersonStanding size={17} className="text-[#111842] dark:text-blue-400 shrink-0" />
+          <span>Accessibility</span>
         </button>
       </div>
 
@@ -245,7 +390,7 @@ export default function Footer({ onTabChange }: FooterProps) {
         </a>
       </div>
 
-      {/* Modals for Policy / A11y */}
+      {/* Modals for Policy */}
       <AnimatePresence>
         {activeModal && (
           <motion.div
@@ -267,7 +412,6 @@ export default function Footer({ onTabChange }: FooterProps) {
                   <ShieldCheck className="text-blue-600 dark:text-blue-500" size={22} />
                   {activeModal === 'privacy' && "Privacy Policy"}
                   {activeModal === 'cookie' && "Cookie Policy"}
-                  {activeModal === 'a11y' && "Accessibility Compliance (WCAG AA)"}
                 </h3>
                 <button
                   onClick={() => setActiveModal(null)}
@@ -297,38 +441,6 @@ export default function Footer({ onTabChange }: FooterProps) {
                       By continuing to browse this portfolio, you consent to our use of essential web technologies designed to deliver high-performance digital excellence.
                     </p>
                   </>
-                )}
-                {activeModal === 'a11y' && (
-                  <div className="space-y-4">
-                    <p>
-                      This portfolio is engineered in strict adherence to <strong>WCAG 2.1 AA</strong> guidelines. Adjust accessibility preferences below:
-                    </p>
-                    
-                    <div className="flex flex-col gap-3">
-                      <button
-                        onClick={() => setIsHighContrast(!isHighContrast)}
-                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${isHighContrast ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-gray-300 hover:bg-slate-200 dark:hover:bg-white/10'}`}
-                      >
-                        {isHighContrast ? 'Disable High Contrast' : 'Enable High Contrast'}
-                      </button>
-                      <button
-                        onClick={() => setIsLargeText(!isLargeText)}
-                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${isLargeText ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-gray-300 hover:bg-slate-200 dark:hover:bg-white/10'}`}
-                      >
-                        {isLargeText ? 'Disable Large Text' : 'Enable Large Text'}
-                      </button>
-                    </div>
-
-                    <p className="text-xs text-slate-500 dark:text-gray-500 pt-2">
-                      Key features already implemented:
-                    </p>
-                    <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-gray-400 text-xs">
-                      <li>Minimum 4.5:1 color contrast ratio.</li>
-                      <li>Semantic HTML5 landmark tags.</li>
-                      <li>Touch targets scaled to 44px.</li>
-                      <li>Accessible ARIA labels and alt tags.</li>
-                    </ul>
-                  </div>
                 )}
               </div>
 

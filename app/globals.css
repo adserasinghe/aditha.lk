@@ -16,11 +16,45 @@
   animation: color-cycle 3.5s ease-in-out infinite;
 }
 
-/* High contrast mode for accessibility */
-.high-contrast {
-  filter: contrast(140%);
+/* Accessibility settings */
+html.large-text {
+  font-size: 112.5%;
 }
 
-.large-text {
-  font-size: 110%;
+html.high-contrast *:not([data-a11y-ignore]) {
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
 }
+
+html.high-contrast body {
+  color: #020617 !important;
+}
+
+html.dark.high-contrast body {
+  color: #ffffff !important;
+}
+
+html.high-contrast .text-slate-400,
+html.high-contrast .text-slate-500,
+html.high-contrast .text-slate-600,
+html.high-contrast .text-slate-700 {
+  color: #020617 !important;
+}
+
+html.dark.high-contrast .text-gray-300,
+html.dark.high-contrast .text-gray-400,
+html.dark.high-contrast .text-gray-500,
+html.dark.high-contrast .text-slate-400,
+html.dark.high-contrast .text-slate-500 {
+  color: #f8fafc !important;
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
