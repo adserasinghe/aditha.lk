@@ -111,6 +111,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             `,
           }}
         />
+        <script
+          src="https://liana.lk/widget.js"
+          data-bot="1058e4e1-5300-4f75-8816-2e5272c5c207"
+          nonce={nonce}
+          async
+        />
       </head>
       <body className="min-h-screen bg-slate-50 dark:bg-black text-slate-800 dark:text-gray-100 antialiased selection:bg-blue-600 selection:text-white transition-colors duration-300" suppressHydrationWarning>
         <ThemeProvider>
