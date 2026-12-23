@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { Inter } from 'next/font/google';
+import Script from 'next/script';
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import './globals.css';
@@ -112,12 +113,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             `,
           }}
         />
-        <script
-          src="https://liana.lk/widget.js"
-          data-bot="1058e4e1-5300-4f75-8816-2e5272c5c207"
-          nonce={nonce}
-          async
-        />
       </head>
       <body className="min-h-screen bg-slate-50 dark:bg-black text-slate-800 dark:text-gray-100 antialiased selection:bg-blue-600 selection:text-white transition-colors duration-300" suppressHydrationWarning>
         <NonceProvider nonce={nonce}>
@@ -128,6 +123,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <SpeedInsights />
           </ThemeProvider>
         </NonceProvider>
+        <Script
+          id="liana-widget"
+          src="https://liana.lk/widget.js"
+          data-bot="1058e4e1-5300-4f75-8816-2e5272c5c207"
+          strategy="afterInteractive"
+          referrerPolicy="strict-origin-when-cross-origin"
+          nonce={nonce}
+        />
       </body>
     </html>
   );
