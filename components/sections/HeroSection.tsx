@@ -152,7 +152,6 @@ export default function HeroSection({ onTabChange }: HeroSectionProps) {
           {/* Hero Portrait Image (Mobile & Tablet view only) */}
           <div
             className="lg:hidden relative w-full max-w-xs sm:max-w-sm md:max-w-md aspect-square rounded-2xl overflow-hidden shadow-2xl bg-black dark:bg-black mt-2 order-3 self-center mx-auto"
-            style={{ backgroundColor: '#000000' }}
           >
             <Image
               src="https://6rhooijwwmhiclbs.public.blob.vercel-storage.com/copilot_image_1751472410892~2.png"
@@ -196,7 +195,6 @@ export default function HeroSection({ onTabChange }: HeroSectionProps) {
           {/* Portrait Container */}
           <div
             className="relative w-full max-w-md aspect-square rounded-2xl overflow-hidden shadow-2xl bg-black dark:bg-black"
-            style={{ backgroundColor: '#000000' }}
           >
             <Image
               src="https://6rhooijwwmhiclbs.public.blob.vercel-storage.com/copilot_image_1751472410892~2.png"
@@ -278,7 +276,7 @@ export default function HeroSection({ onTabChange }: HeroSectionProps) {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="relative"
           >
-            <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-black border border-cyan-500/40 p-1.5 flex items-center justify-center shadow-[0_0_35px_rgba(56,189,248,0.4)] group hover:border-cyan-400/80 transition-all duration-300 overflow-hidden" style={{ backgroundColor: '#000000' }}>
+            <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-black border border-cyan-500/40 p-1.5 flex items-center justify-center shadow-[0_0_35px_rgba(56,189,248,0.4)] group hover:border-cyan-400/80 transition-all duration-300 overflow-hidden">
               <Image
                 src="/aditha-logo.png"
                 alt="Aditha Creation Logo"

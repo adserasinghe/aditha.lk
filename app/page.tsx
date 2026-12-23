@@ -12,8 +12,10 @@ import PortfolioSection from '../components/sections/PortfolioSection';
 import ContactSection from '../components/sections/ContactSection';
 import ProjectModal from '../components/ProjectModal';
 import ResumeModal from '../components/ResumeModal';
+import { useNonce } from '../context/NonceContext';
 
 export default function PortfolioApp() {
+  const nonce = useNonce();
   const [isLoading, setIsLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<NavTab>(() => {
     if (typeof window !== 'undefined') {
@@ -52,7 +54,7 @@ export default function PortfolioApp() {
   };
 
   return (
-    <MotionConfig reducedMotion={reduceMotion ? 'always' : 'user'}>
+    <MotionConfig reducedMotion={reduceMotion ? 'always' : 'user'} nonce={nonce}>
       <div className="relative min-h-screen bg-slate-50 dark:bg-black text-slate-800 dark:text-gray-100 flex flex-col justify-between overflow-x-hidden transition-colors duration-300">
       {/* Initial Animated Brand Preloader */}
       <AnimatePresence>

@@ -112,7 +112,6 @@ export default function PortfolioSection({ onSelectProject }: PortfolioSectionPr
               {/* Card Text Content */}
               <div
                 className="p-7 sm:p-8 space-y-4 flex flex-col justify-between flex-grow bg-black dark:bg-black text-white"
-                style={{ backgroundColor: '#000000' }}
               >
                 <div className="space-y-2.5">
                   <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight group-hover:text-blue-400 transition-colors flex items-center justify-between">
