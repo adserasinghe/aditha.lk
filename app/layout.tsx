@@ -6,6 +6,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import './globals.css';
 import Cursor from '../components/Cursor';
 import { ThemeProvider } from '../context/ThemeContext';
+import { NonceProvider } from '../context/NonceContext';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -119,12 +120,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
       </head>
       <body className="min-h-screen bg-slate-50 dark:bg-black text-slate-800 dark:text-gray-100 antialiased selection:bg-blue-600 selection:text-white transition-colors duration-300" suppressHydrationWarning>
-        <ThemeProvider>
-          <Cursor />
-          {children}
-          <Analytics />
-          <SpeedInsights />
-        </ThemeProvider>
+        <NonceProvider nonce={nonce}>
+          <ThemeProvider>
+            <Cursor />
+            {children}
+            <Analytics />
+            <SpeedInsights />
+          </ThemeProvider>
+        </NonceProvider>
       </body>
     </html>
   );

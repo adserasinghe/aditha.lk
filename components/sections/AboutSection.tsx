@@ -45,7 +45,7 @@ export default function AboutSection({ onOpenResume, onTabChange }: AboutSection
 
           {/* Mobile & Tablet Image */}
           <div className="lg:hidden w-full flex justify-center py-2">
-            <div className="relative w-full max-w-md aspect-[4/5] rounded-3xl overflow-hidden border border-slate-300 dark:border-white/15 shadow-2xl bg-black dark:bg-black" style={{ backgroundColor: '#000000' }}>
+            <div className="relative w-full max-w-md aspect-[4/5] rounded-3xl overflow-hidden border border-slate-300 dark:border-white/15 shadow-2xl bg-black dark:bg-black">
               <Image
                 src={aboutImage}
                 alt="Aditha Journey"
@@ -121,7 +121,7 @@ export default function AboutSection({ onOpenResume, onTabChange }: AboutSection
           className="hidden lg:flex lg:col-span-5 justify-center relative"
         >
           <div className="absolute inset-0 bg-gradient-to-tr from-blue-600/20 via-cyan-500/10 to-transparent rounded-3xl blur-2xl -z-10" />
-          <div className="relative w-full max-w-md aspect-[4/5] rounded-3xl overflow-hidden border border-slate-300 dark:border-white/15 shadow-2xl bg-black dark:bg-black" style={{ backgroundColor: '#000000' }}>
+          <div className="relative w-full max-w-md aspect-[4/5] rounded-3xl overflow-hidden border border-slate-300 dark:border-white/15 shadow-2xl bg-black dark:bg-black">
             <Image
               src={aboutImage}
               alt="Aditha Journey"
