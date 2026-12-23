@@ -12,11 +12,14 @@ export function middleware(request: NextRequest) {
   if (isDev) {
     // Skip enforcing CSP in development so Next.js dev tooling (eval source maps / HMR)
     // keeps working without adding 'unsafe-eval' to the policy.
-    return NextResponse.next({
+    const devResponse = NextResponse.next({
       request: {
         headers: requestHeaders,
       },
     });
+    devResponse.headers.delete('x-powered-by');
+    devResponse.headers.delete('server');
+    return devResponse;
   }
 
   const cspHeader = [
@@ -43,6 +46,8 @@ export function middleware(request: NextRequest) {
   });
 
   response.headers.set('Content-Security-Policy', cspHeader);
+  response.headers.delete('x-powered-by');
+  response.headers.delete('server');
   return response;
 }
 

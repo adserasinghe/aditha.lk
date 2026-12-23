@@ -9,6 +9,8 @@ const apiContentSecurityPolicy = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
+  productionBrowserSourceMaps: false,
   eslint: {
     ignoreDuringBuilds: true,
   },
@@ -16,6 +18,7 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: false,
   },
   images: {
+    dangerouslyAllowSVG: false,
     remotePatterns: [
       {
         protocol: 'https',

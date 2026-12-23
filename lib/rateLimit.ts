@@ -13,8 +13,23 @@ export interface RateLimitResult {
   reset: number;
 }
 
-// In-memory rate limiting map
+// In-memory rate limiting map with bounded size
+const MAX_RATE_LIMIT_ENTRIES = 2000;
 const ipRequestCounts = new Map<string, { count: number; resetTime: number }>();
+
+function pruneExpiredRecords(now: number) {
+  if (ipRequestCounts.size < 1000) return;
+  for (const [key, entry] of ipRequestCounts) {
+    if (now > entry.resetTime) {
+      ipRequestCounts.delete(key);
+    }
+  }
+  while (ipRequestCounts.size >= MAX_RATE_LIMIT_ENTRIES) {
+    const oldestKey = ipRequestCounts.keys().next().value;
+    if (oldestKey === undefined) break;
+    ipRequestCounts.delete(oldestKey);
+  }
+}
 
 export function checkRateLimit(req: NextRequest, options: RateLimitOptions): RateLimitResult {
   const { windowMs, maxRequests, keyPrefix = 'rl' } = options;
@@ -22,6 +37,8 @@ export function checkRateLimit(req: NextRequest, options: RateLimitOptions): Rat
   const ip = forwarded ? forwarded.split(',')[0].trim() : '127.0.0.1';
   const key = `${keyPrefix}:${ip}`;
   const now = Date.now();
+
+  pruneExpiredRecords(now);
 
   const record = ipRequestCounts.get(key);
 
