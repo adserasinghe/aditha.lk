@@ -9,32 +9,50 @@ export function middleware(request: NextRequest) {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-nonce', nonce);
 
-  if (isDev) {
-    // Skip enforcing CSP in development so Next.js dev tooling (eval source maps / HMR)
-    // keeps working without adding 'unsafe-eval' to the policy.
-    const devResponse = NextResponse.next({
-      request: {
-        headers: requestHeaders,
-      },
-    });
-    devResponse.headers.delete('x-powered-by');
-    devResponse.headers.delete('server');
-    return devResponse;
-  }
+  const scriptSrc = [
+    "'self'",
+    `'nonce-${nonce}'`,
+    "'strict-dynamic'",
+    ...(isDev ? ["'unsafe-eval'"] : []),
+    'https://www.googletagmanager.com',
+    'https://www.google-analytics.com',
+    'https://googleads.g.doubleclick.net',
+    'https://www.googleadservices.com',
+    'https://va.vercel-scripts.com',
+    'https://liana.lk',
+  ].join(' ');
+
+  const connectSrc = [
+    "'self'",
+    'https://formspree.io',
+    'https://vitals.vercel-insights.com',
+    'https://va.vercel-scripts.com',
+    'https://www.googletagmanager.com',
+    'https://www.google-analytics.com',
+    'https://analytics.google.com',
+    'https://region1.google-analytics.com',
+    'https://www.google.com',
+    'https://googleads.g.doubleclick.net',
+    'https://6rhooijwwmhiclbs.public.blob.vercel-storage.com',
+    'https://b9f9acb180fb.blob.upstash.io',
+    'https://liana.lk',
+    'wss://liana.lk',
+    ...(isDev ? ['ws:', 'wss:'] : []),
+  ].join(' ');
 
   const cspHeader = [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://va.vercel-scripts.com https://liana.lk`,
+    `script-src ${scriptSrc}`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://liana.lk",
     "img-src 'self' data: blob: https://6rhooijwwmhiclbs.public.blob.vercel-storage.com https://b9f9acb180fb.blob.upstash.io https://picsum.photos https://fastly.picsum.photos https://images.unsplash.com https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://googleads.g.doubleclick.net https://liana.lk",
     "font-src 'self' data: https://fonts.gstatic.com https://liana.lk",
-    "connect-src 'self' https://formspree.io https://vitals.vercel-insights.com https://va.vercel-scripts.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.google.com https://googleads.g.doubleclick.net https://6rhooijwwmhiclbs.public.blob.vercel-storage.com https://b9f9acb180fb.blob.upstash.io https://liana.lk wss://liana.lk",
+    `connect-src ${connectSrc}`,
     "frame-src 'self' https://6rhooijwwmhiclbs.public.blob.vercel-storage.com https://b9f9acb180fb.blob.upstash.io https://www.googletagmanager.com https://td.doubleclick.net https://liana.lk",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self' https://formspree.io",
     "frame-ancestors 'self' https://aistudio.google.com https://ai.studio https://*.google.com https://*.usercontent.goog",
-    'upgrade-insecure-requests',
+    ...(!isDev ? ['upgrade-insecure-requests'] : []),
   ].join('; ');
 
   requestHeaders.set('Content-Security-Policy', cspHeader);
@@ -46,6 +64,17 @@ export function middleware(request: NextRequest) {
   });
 
   response.headers.set('Content-Security-Policy', cspHeader);
+  response.headers.set(
+    'Strict-Transport-Security',
+    'max-age=63072000; includeSubDomains; preload'
+  );
+  response.headers.set('X-Content-Type-Options', 'nosniff');
+  response.headers.set('Referrer-Policy', 'origin-when-cross-origin');
+  response.headers.set(
+    'Permissions-Policy',
+    'camera=(), microphone=(), geolocation=()'
+  );
+  response.headers.set('X-Frame-Options', 'SAMEORIGIN');
   response.headers.delete('x-powered-by');
   response.headers.delete('server');
   return response;
