@@ -77,6 +77,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head>
         <script
           nonce={nonce}
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
@@ -95,15 +96,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script
           type="application/ld+json"
           nonce={nonce}
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <script
           async
           nonce={nonce}
+          suppressHydrationWarning
           src="https://www.googletagmanager.com/gtm.js?id=AW-11506106540"
         />
         <script
           nonce={nonce}
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
@@ -116,7 +120,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           src="https://liana.lk/widget.js"
           data-bot="1058e4e1-5300-4f75-8816-2e5272c5c207"
           nonce={nonce}
-          async
+          defer
+          suppressHydrationWarning
         />
       </head>
       <body className="min-h-screen bg-slate-50 dark:bg-black text-slate-800 dark:text-gray-100 antialiased selection:bg-blue-600 selection:text-white transition-colors duration-300" suppressHydrationWarning>

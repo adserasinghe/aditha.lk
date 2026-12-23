@@ -22,8 +22,7 @@ export function middleware(request: NextRequest) {
   const cspHeader = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://va.vercel-scripts.com https://liana.lk`,
-    `style-src 'self' 'nonce-${nonce}' https://fonts.googleapis.com https://liana.lk`,
-    "style-src-attr 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://liana.lk",
     "img-src 'self' data: blob: https://6rhooijwwmhiclbs.public.blob.vercel-storage.com https://b9f9acb180fb.blob.upstash.io https://picsum.photos https://fastly.picsum.photos https://images.unsplash.com https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://googleads.g.doubleclick.net https://liana.lk",
     "font-src 'self' data: https://fonts.gstatic.com https://liana.lk",
     "connect-src 'self' https://formspree.io https://vitals.vercel-insights.com https://va.vercel-scripts.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.google.com https://googleads.g.doubleclick.net https://6rhooijwwmhiclbs.public.blob.vercel-storage.com https://b9f9acb180fb.blob.upstash.io https://liana.lk wss://liana.lk",

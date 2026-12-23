@@ -17,16 +17,18 @@ import { useNonce } from '../context/NonceContext';
 export default function PortfolioApp() {
   const nonce = useNonce();
   const [isLoading, setIsLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<NavTab>(() => {
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      const tabParam = params.get('tab') as NavTab | null;
-      if (tabParam && ['home', 'about', 'portfolio', 'contact'].includes(tabParam)) {
-        return tabParam;
-      }
+  const [activeTab, setActiveTab] = useState<NavTab>('home');
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const tabParam = params.get('tab') as NavTab | null;
+    if (tabParam && ['about', 'portfolio', 'contact'].includes(tabParam)) {
+      const timer = window.setTimeout(() => {
+        setActiveTab(tabParam);
+      }, 0);
+      return () => window.clearTimeout(timer);
     }
-    return 'home';
-  });
+  }, []);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
